@@ -98,7 +98,9 @@ Alternatively, ask for staff accounts to be created directly against the databas
 
 Supabase's built-in SMTP is heavily rate-limited (a few emails per hour), so registration confirmation and password-reset
 emails may be throttled. Configure **Authentication → Emails → SMTP Settings** with your own provider for reliable delivery,
-and set **Authentication → URL Configuration** to `http://localhost:5173` (local) and your production domain.
+and set **Authentication → URL Configuration** to `http://localhost:5173` (local) and your production domain. If signup
+returns HTTP 429, wait before retrying; the project administrator should check **Authentication → Rate Limits** and configure
+custom SMTP if the limit is for confirmation emails.
 
 ## Local setup
 

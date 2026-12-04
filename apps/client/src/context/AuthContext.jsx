@@ -100,7 +100,19 @@ export function AuthProvider({ children }) {
         },
       },
     })
-    if (error) throw new Error(error.message)
+    if (error) {
+      if (error.code === 'over_email_send_rate_limit') {
+        throw new Error(
+          'Confirmation emails are temporarily rate-limited. Please wait before trying again. If this keeps happening, ask the administrator to configure a custom SMTP provider in Supabase.'
+        )
+      }
+      if (error.status === 429) {
+        throw new Error(
+          'Registration is temporarily rate-limited by Supabase. Please wait before trying again. If this keeps happening, ask the administrator to review the project’s Authentication rate limits.'
+        )
+      }
+      throw new Error(error.message)
+    }
     // When email confirmation is enabled, no session is returned.
     return { needsConfirmation: !data.session }
   }
